@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import './index.css';
 
 const proyectos = [
@@ -19,6 +19,26 @@ const proyectos = [
         'Sistema de planes de suscripción con límites dinámicos de publicación por taller.',
         'Flujo de carga y revisión administrativa de documentación de emprendedores.',
         'Registro de auditoría de eventos críticos y panel de administración.',
+      ],
+    },
+  },
+  {
+    id: 'erp-educativo',
+    titulo: 'Plataforma ERP & Simuladores Educativos',
+    subtitulo: 'Consultoría Full-Stack · Metodología Ágil Scrum (2025)',
+    descripcion:
+      'Plataforma web tipo ERP desarrollada en equipo para un colegio en contexto de vulnerabilidad, integrando simuladores de Recursos Humanos y gestión Comercial.',
+    stack: ['Full-Stack', 'SQL', 'Scrum', 'Git'],
+    repo: '', // Vacío = repositorio privado
+    estado: 'Completado',
+    detalles: {
+      rol: 'Desarrollador Full-Stack en equipo ágil (Scrum)',
+      arquitectura:
+        'Aplicación web modular tipo ERP con lógica de simulación empresarial y persistencia relacional adaptada a un entorno formativo.',
+      puntosClave: [
+        'Desarrollo de módulos simuladores de Recursos Humanos y área Comercial.',
+        'Participación colaborativa aplicando metodología ágil Scrum e integración continua con Git.',
+        'Diseño de flujos prácticos orientados a un colegio en contexto de vulnerabilidad.',
       ],
     },
   },
@@ -66,12 +86,28 @@ const proyectos = [
 
 const stackGrupos = [
   {
-    categoria: 'Desarrollo Full-Stack',
-    items: ['Python', 'Django', 'Django REST', 'React', 'JavaScript (ES6+)', 'HTML5 / CSS3'],
+    categoria: 'Desarrollo Web & Móvil',
+    items: [
+      'Python',
+      'Django',
+      'Django REST',
+      'React',
+      'Flutter',
+      'JavaScript (ES6+)',
+      'HTML5 / CSS3',
+    ],
   },
   {
     categoria: 'Ciencia de Datos & Bases de Datos',
-    items: ['Pandas', 'Scikit-Learn', 'Jupyter Notebook', 'PostgreSQL', 'InfluxDB', 'SQL'],
+    items: [
+      'Pandas',
+      'Scikit-Learn',
+      'Jupyter Notebook',
+      'PostgreSQL',
+      'MySQL',
+      'MongoDB',
+      'InfluxDB',
+    ],
   },
   {
     categoria: 'Infraestructura & Diseño 3D',
@@ -81,8 +117,8 @@ const stackGrupos = [
 
 const skillsBarra = [
   { nombre: 'Python / Django', pct: 90 },
-  { nombre: 'React / JS', pct: 85 },
-  { nombre: 'SQL / InfluxDB', pct: 85 },
+  { nombre: 'React / Flutter', pct: 85 },
+  { nombre: 'SQL / NoSQL / Influx', pct: 85 },
   { nombre: 'Git / Docker / Linux', pct: 80 },
 ];
 
@@ -92,14 +128,38 @@ export default function App() {
   const [busqueda, setBusqueda] = useState('');
   const [maximizado, setMaximizado] = useState(false);
   const [menuInicio, setMenuInicio] = useState(false);
-  const [playAnim, setPlayAnim] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [volumen, setVolumen] = useState(0.35);
   const [proyectoModal, setProyectoModal] = useState(null);
   const [hora, setHora] = useState(new Date());
+
+  const audioRef = useRef(null);
 
   useEffect(() => {
     const id = setInterval(() => setHora(new Date()), 1000);
     return () => clearInterval(id);
   }, []);
+
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.volume = volumen;
+    }
+  }, [volumen]);
+
+  const toggleAudio = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (isPlaying) {
+      audio.pause();
+      setIsPlaying(false);
+    } else {
+      audio
+        .play()
+        .then(() => setIsPlaying(true))
+        .catch(() => setIsPlaying(false));
+    }
+  };
 
   const proyectosFiltrados = proyectos.filter(
     (p) =>
@@ -169,14 +229,8 @@ export default function App() {
       onClick={() => menuInicio && setMenuInicio(false)}
     >
       <div className="sky-backdrop" aria-hidden="true">
-        <div className="sun-glow" />
-        <div className="cloud cloud-1" />
-        <div className="cloud cloud-2" />
-        <div className="cloud cloud-3" />
         <div className="aero-bubble b1" />
         <div className="aero-bubble b2" />
-        <div className="bliss-hill hill-back" />
-        <div className="bliss-hill hill-front" />
       </div>
 
       <div className="desktop-grid">
@@ -373,9 +427,9 @@ export default function App() {
                   </div>
                   <h1>Sebastián Contreras Vargas</h1>
                   <p>
-                    Desarrollo Full-Stack con <strong>React & Django</strong>, arquitecturas con{' '}
-                    <strong>PostgreSQL / InfluxDB</strong> y análisis de datos en{' '}
-                    <strong>Python</strong>.
+                    Desarrollo web y móvil Full-Stack con <strong>React, Django & Flutter</strong>,
+                    bases de datos <strong>PostgreSQL / MySQL / MongoDB / InfluxDB</strong> y
+                    análisis de datos en <strong>Python</strong>.
                   </p>
                 </div>
               </div>
@@ -490,20 +544,53 @@ export default function App() {
           <div className="glass-gadget">
             <div className="gadget-head">Windows Media Player</div>
             <div className="mini-wmp">
-              <div className={`wmp-bars ${playAnim ? 'active' : ''}`}>
+              <audio
+                ref={audioRef}
+                src="/TheFatRat - Windfall.mp3"
+                loop
+                preload="metadata"
+              />
+              <div className={`wmp-bars ${isPlaying ? 'active' : ''}`}>
                 <span />
                 <span />
                 <span />
                 <span />
               </div>
-              <p className="wmp-song">♫ TheFatRat — Ray Tracer</p>
+              <p className="wmp-song">♫ TheFatRat — Windfall</p>
               <button
                 type="button"
                 className="wmp-toggle"
-                onClick={() => setPlayAnim(!playAnim)}
+                onClick={toggleAudio}
               >
-                {playAnim ? '❚❚ Pausar visual' : '▶ Reproducir visual'}
+                {isPlaying ? '❚❚ Pausar música' : '▶ Reproducir música'}
               </button>
+
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  marginTop: '8px',
+                }}
+              >
+                <span style={{ fontSize: '12px' }}>
+                  {volumen === 0 ? '🔇' : '🔊'}
+                </span>
+                <input
+                  type="range"
+                  min="0"
+                  max="1"
+                  step="0.05"
+                  value={volumen}
+                  aria-label="Volumen"
+                  onChange={(e) => setVolumen(parseFloat(e.target.value))}
+                  style={{
+                    width: '100%',
+                    accentColor: '#0284c7',
+                    cursor: 'pointer',
+                  }}
+                />
+              </div>
             </div>
           </div>
         </aside>
@@ -648,7 +735,7 @@ export default function App() {
 
         <div className="taskbar-tray">
           <span title="Red conectada">🌐</span>
-          <span title="Sonido">🔊</span>
+          <span title="Sonido">{isPlaying && volumen > 0 ? '🔊' : '🔈'}</span>
           <div className="tray-time">
             <span>{horaStr}</span>
             <span>{fechaStr}</span>

@@ -9,11 +9,11 @@ body {
   font-size: 13px;
   color: #0f172a;
   overflow-x: hidden;
-  background: #38bdf8;
+  background: #0e7490;
 }
 
 /* =========================================================
-   FONDO FRUTIGER AERO: CIELO XP BLISS + BURBUJAS WIN 7
+   FONDO FRUTIGER AERO: VISTA AURORA (WIN 7) / BLISS (WIN XP)
    ========================================================= */
 .bliss-desktop {
   min-height: 100vh;
@@ -28,93 +28,37 @@ body {
   position: fixed;
   inset: 0;
   z-index: 0;
-  background: linear-gradient(180deg, #1d70d8 0%, #3ba1f8 42%, #9ad8ff 68%, #d8f3ff 100%);
-  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: background-image 0.25s ease;
 }
 
-.sun-glow {
-  position: absolute;
-  top: -80px;
-  right: 12%;
-  width: 380px;
-  height: 380px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(255, 255, 255, 0.9) 0%,
-    rgba(255, 255, 255, 0.35) 35%,
-    transparent 70%
-  );
+.theme-win7 .sky-backdrop {
+  background-image: url('/vista-aurora.jpg');
 }
 
-/* Nubes suaves estilo XP */
-.cloud {
-  position: absolute;
-  background: rgba(255, 255, 255, 0.82);
-  border-radius: 999px;
-  filter: blur(10px);
+.theme-xp .sky-backdrop {
+  background-image: url('/xp-bliss.jpg');
 }
 
-.cloud-1 {
-  width: 260px;
-  height: 55px;
-  top: 11%;
-  left: 14%;
-}
-
-.cloud-2 {
-  width: 340px;
-  height: 68px;
-  top: 22%;
-  right: 18%;
-  opacity: 0.72;
-}
-
-.cloud-3 {
-  width: 210px;
-  height: 45px;
-  top: 34%;
-  left: 38%;
-  opacity: 0.65;
-}
-
-/* Pradera verde Bliss en capas */
-.bliss-hill {
-  position: absolute;
-  border-radius: 50% 50% 0 0;
-}
-
-.hill-back {
-  width: 145%;
-  height: 46%;
-  left: -10%;
-  bottom: -12%;
-  background: linear-gradient(180deg, #84cc16 0%, #4d7c0f 85%);
-  box-shadow: inset 0 8px 25px rgba(255, 255, 255, 0.35);
-}
-
-.hill-front {
-  width: 135%;
-  height: 38%;
-  right: -18%;
-  bottom: -10%;
-  background: linear-gradient(180deg, #a3e635 0%, #65a30d 45%, #3f6212 100%);
-  box-shadow: inset 0 6px 20px rgba(255, 255, 255, 0.45);
-}
-
-/* Burbujas Aero Glass flotantes */
+/* Burbujas Aero Glass flotantes (solo visibles en modo Win 7) */
 .aero-bubble {
   position: absolute;
   border-radius: 50%;
   background: radial-gradient(
     circle at 30% 28%,
-    rgba(255, 255, 255, 0.9) 0%,
-    rgba(255, 255, 255, 0.25) 45%,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(255, 255, 255, 0.2) 45%,
     rgba(56, 189, 248, 0.15) 75%,
-    rgba(255, 255, 255, 0.6) 100%
+    rgba(255, 255, 255, 0.55) 100%
   );
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow: 0 8px 20px rgba(14, 116, 144, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 8px 20px rgba(14, 116, 144, 0.18);
+}
+
+.theme-xp .aero-bubble {
+  display: none;
 }
 
 .b1 {
@@ -310,7 +254,7 @@ body {
   height: 20px;
   border-radius: 3px;
   border: 1px solid rgba(15, 42, 66, 0.55);
-  background: linear-gradient(180deg, rgba(255,255,255,0.8) 0%, rgba(186,230,253,0.45) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(186, 230, 253, 0.45) 100%);
   color: #0f172a;
   font-size: 11px;
   cursor: pointer;
