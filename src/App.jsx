@@ -549,9 +549,10 @@ export default function App() {
           <div className="glass-gadget">
             <div className="gadget-head">Windows Media Player</div>
             <div className="mini-wmp">
+
               <audio
                 ref={audioRef}
-                src="/windfall.mp3"
+                src="/aero/windfall.mp3"
                 loop
                 preload="auto"
                 onError={() => setAudioError(true)}
