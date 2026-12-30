@@ -3,11 +3,11 @@ import './index.css';
 
 const proyectos = [
   {
-    id: 'emprende',
-    titulo: 'Emprende Maule',
-    subtitulo: 'Marketplace Full-Stack · Práctica Profesional',
+    id: 'marketplace',
+    titulo: 'Marketplace PyME & Suscripciones',
+    subtitulo: 'Plataforma E-Commerce Full-Stack · Práctica Profesional',
     descripcion:
-      'Plataforma web para emprendedores regionales con suscripciones por niveles, verificación documental de talleres y auditoría de acciones.',
+      'Plataforma web de comercio electrónico con suscripciones por niveles, verificación documental de tiendas y auditoría de acciones.',
     stack: ['React', 'Django REST', 'PostgreSQL'],
     repo: '', // Vacío = repositorio privado (no muestra link a GitHub)
     estado: 'En desarrollo',
@@ -16,8 +16,8 @@ const proyectos = [
       arquitectura:
         'Frontend SPA en React conectado a backend Django REST Framework con base de datos relacional PostgreSQL y control de acceso por roles.',
       puntosClave: [
-        'Sistema de planes de suscripción con límites dinámicos de publicación por taller.',
-        'Flujo de carga y revisión administrativa de documentación de emprendedores.',
+        'Sistema de planes de suscripción con límites dinámicos de publicación por tienda.',
+        'Flujo de carga y revisión administrativa de documentación comercial.',
         'Registro de auditoría de eventos críticos y panel de administración.',
       ],
     },
@@ -129,6 +129,7 @@ export default function App() {
   const [maximizado, setMaximizado] = useState(false);
   const [menuInicio, setMenuInicio] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [audioError, setAudioError] = useState(false);
   const [volumen, setVolumen] = useState(0.35);
   const [proyectoModal, setProyectoModal] = useState(null);
   const [hora, setHora] = useState(new Date());
@@ -146,7 +147,7 @@ export default function App() {
     }
   }, [volumen]);
 
-  const toggleAudio = () => {
+  const toggleAudio = async () => {
     const audio = audioRef.current;
     if (!audio) return;
 
@@ -154,10 +155,14 @@ export default function App() {
       audio.pause();
       setIsPlaying(false);
     } else {
-      audio
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => setIsPlaying(false));
+      try {
+        setAudioError(false);
+        await audio.play();
+        setIsPlaying(true);
+      } catch {
+        setIsPlaying(false);
+        setAudioError(true);
+      }
     }
   };
 
@@ -423,7 +428,7 @@ export default function App() {
                 </div>
                 <div className="system-banner-text">
                   <div className="edition-tag">
-                    Ing. Civil Informática · 5° Año · Universidad Autónoma de Chile
+                    Ing. Civil Informática · 5° Año · Chile
                   </div>
                   <h1>Sebastián Contreras Vargas</h1>
                   <p>
@@ -520,7 +525,7 @@ export default function App() {
           </div>
 
           <footer className="window-statusbar">
-            <span>Talca, Región del Maule, Chile · Listo para proyectos</span>
+            <span>Chile · Disponible para proyectos</span>
             <span>LazerBlazer1.github.io</span>
           </footer>
         </main>
@@ -546,9 +551,10 @@ export default function App() {
             <div className="mini-wmp">
               <audio
                 ref={audioRef}
-                src="/TheFatRat - Windfall.mp3"
+                src="/windfall.mp3"
                 loop
-                preload="metadata"
+                preload="auto"
+                onError={() => setAudioError(true)}
               />
               <div className={`wmp-bars ${isPlaying ? 'active' : ''}`}>
                 <span />
@@ -591,6 +597,12 @@ export default function App() {
                   }}
                 />
               </div>
+
+              {audioError && (
+                <p style={{ fontSize: '10px', color: '#b91c1c', marginTop: '6px' }}>
+                  No se encontró public/windfall.mp3
+                </p>
+              )}
             </div>
           </div>
         </aside>
@@ -691,7 +703,7 @@ export default function App() {
 
             <div className="start-col-blue">
               <span className="start-label">Ubicación</span>
-              <p>Talca, Chile</p>
+              <p>Chile</p>
               <span className="start-label">Carrera</span>
               <p>Ing. Civil Informática</p>
               <span className="start-label">Estilo visual</span>
